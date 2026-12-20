@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיעוד WebStore והשאלת ציוד</title>
+<meta name="claude:search" content="Hebrew documentation page for two Spring Boot and MySQL student projects: an online store API and a college equipment-loan system. Shows entity relationship diagrams, endpoint lists, a role permissions matrix, SQL scripts with mock data and tests, and a requirements traceability matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--alt:light-dark(#f3f5f9,#141922);--ink:light-dark(#111418,#e9edf3);--mute:light-dark(#4b5563,#a3acb9);--blue:light-dark(#0a5cff,#5b93ff);--red:light-dark(#d01f18,#ff6b63);--green:light-dark(#00804a,#3ccf8a);--amber:light-dark(#9a6a00,#ffc533);--card:light-dark(#fff,#161c26);--rule:light-dark(#d7dce4,#2a3240);--line:light-dark(#5b6472,#8b95a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}
+.alt{background:var(--alt)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#0a5cff;color:#fff}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px}
+.lead{font-size:18px;max-width:62em;margin:0 0 22px}
+.hero code{background:rgba(255,255,255,.18);color:#fff}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:22px}
+.figs b{display:block;font-size:40px;font-weight:800;line-height:1}
+.figs span{font-size:15px}
+nav{display:flex;gap:8px;white-space:nowrap;padding-bottom:4px}
+nav a{color:#0a5cff;background:#fff;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:999px}
+nav a:focus-visible,button:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin:0 0 12px}
+h3{font-size:20px;margin:28px 0 10px}
+p,li{max-width:75em}
+code{font:13.5px/1.4 ui-monospace,Consolas,monospace;background:var(--alt);padding:1px 5px;border-radius:4px;unicode-bidi:isolate;direction:ltr}
+.alt code{background:var(--bg)}
+pre,.scroll{overflow-x:auto}
+pre{background:#0e1116;color:#e9edf3;padding:14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace;max-height:480px;margin:8px 0 0;text-align:left}
+figure{margin:18px 0 28px}
+.er-wrap{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px}
+.er,.er text{direction:ltr;unicode-bidi:normal}
+.er{display:block;width:100%;min-width:760px;height:auto;font-family:ui-monospace,Consolas,monospace}
+.er .tb{fill:var(--card);stroke:var(--line)}.er .th{fill:var(--blue)}
+.er .tn{fill:#fff;font:700 14px Heebo,Arial,sans-serif}
+.er .cn{fill:var(--ink);font-size:12px}.er .pk{fill:var(--blue);font-weight:700}
+.er .ct{fill:var(--mute);font-size:11px}.er .card{fill:var(--red);font:700 12px Heebo,Arial,sans-serif}
+.er .note{fill:var(--mute);font-size:12px}
+figcaption{color:var(--mute);margin-top:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
+.cols ul{padding-inline-start:20px}.cols li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th{text-align:start;background:var(--ink);color:var(--bg);padding:9px 10px;font-weight:700;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.mt{font:700 12px ui-monospace,Consolas,monospace;padding:2px 7px;border-radius:4px;color:#fff;background:#5b6472}
+.mt.get{background:#00804a}.mt.post{background:#0a5cff}.mt.put,.mt.patch{background:#9a6a00}.mt.delete{background:#d01f18}
+.st{font-weight:700;white-space:nowrap}.st.ok{color:var(--green)}.st.part{color:var(--amber)}.st.no{color:var(--red)}
+.y{color:var(--green);font-weight:800;font-size:18px}.n{color:var(--mute)}
+.warn{border-inline-start:4px solid var(--red);padding:10px 14px;background:var(--card)}
+.scs{display:grid;gap:16px}
+.sc{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px;margin-bottom:12px;position:relative}
+.sc h3{margin:0 0 6px;text-align:right}
+.cmd code{font-size:13px}
+summary{cursor:pointer;font-weight:700;color:var(--blue);padding:10px 0;min-height:44px}
+.copy{font:700 14px Heebo,Arial,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer}
+ol li{margin-bottom:8px}
+small{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band hero">
+<div class="wrap">
+<h1>תיעוד מערכות WebStore והשאלת ציוד</h1>
+<p class="lead">שתי אפליקציות Spring Boot נפרדות על MySQL. <b>WebStore</b> (פורט 8080, בסיס נתונים <code>webstore</code>) היא API לחנות: מוצרים, קטגוריות, עגלות והזמנות. <b>השאלת ציוד</b> (פורט 8081, בסיס נתונים <code>equipment_loans</code>) היא מערכת למחסן המכללה, וכל חוקי ההשאלה בה נאכפים בבסיס הנתונים עצמו בטריגרים ופרוצדורות.</p>
+<div class="figs"><div><b>16</b><span>טבלאות</span></div><div><b>22</b><span>נקודות קצה</span></div><div><b>18</b><span>דרישות במעקב</span></div><div><b>14</b><span>בדיקות SQL</span></div></div>
+<nav class="scroll"><a href="#er">תרשים ישויות</a><a href="#endpoints">נקודות קצה</a><a href="#perms">הרשאות</a><a href="#scripts">סקריפטים ונתוני דמה</a><a href="#trace">טבלת עקיבות</a><a href="#run">הרצה</a></nav>
+</div></header>
+
+<section class="band" id="er"><div class="wrap">
+<h2>תרשים ישויות: ההשאלה היא מרכז המערכת</h2>
+<p>בכל קו, הצד עם <b>N</b> הוא הטבלה שמחזיקה את המפתח הזר; החץ מצביע לטבלה שאליה הוא מפנה. PK מפתח ראשי, FK מפתח זר, UQ ערך ייחודי.</p>
+<figure><div class="scroll er-wrap"><svg viewBox="0 0 940 560" role="img" aria-label="equipment_loans ER" dir="ltr" class="er"><defs><marker id="m-657175" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M250,253.0 H266 V63.0 H250" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-657175)" style="color:var(--line)"/><text x="256" y="249.0" class="card">N</text><text x="256" y="59.0" class="card">1</text><path d="M340,103.0 H301.0 V193.0 H250" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-657175)" style="color:var(--line)"/><text x="336" y="98.0" text-anchor="end" class="card">N</text><text x="254" y="188.0" text-anchor="start" class="card">1</text><path d="M570,83.0 H609.0 V63.0 H660" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-657175)" style="color:var(--line)"/><text x="574" y="78.0" text-anchor="start" class="card">N</text><text x="656" y="58.0" text-anchor="end" class="card">1</text><path d="M570,203.0 H621.0 V263.0 H660" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-657175)" style="color:var(--line)"/><text x="574" y="198.0" text-anchor="start" class="card">N</text><text x="656" y="258.0" text-anchor="end" class="card">0..1</text><path d="M570,393.0 H586 V63.0 H570" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-657175)" style="color:var(--line)"/><text x="576" y="389.0" class="card">N</text><text x="576" y="59.0" class="card">1</text><path d="M660,413.0 H609.0 V63.0 H570" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-657175)" style="color:var(--line)"/><text x="656" y="408.0" text-anchor="end" class="card">0..1</text><text x="574" y="58.0" text-anchor="start" class="card">1</text><path d="M890,493.0 H906 V263.0 H890" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-657175)" style="color:var(--line)"/><text x="896" y="489.0" class="card">N</text><text x="896" y="259.0" class="card">1</text><g><rect x="20" y="20" width="230" height="76" rx="6" class="tb"/><path d="M20,26 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="30" y="40" class="tn">categories</text><text x="30" y="67.0" class="cn pk">category_id</text><text x="240" y="67.0" text-anchor="end" class="ct">PK INT</text><text x="30" y="87.0" class="cn">name</text><text x="240" y="87.0" text-anchor="end" class="ct">UQ VARCHAR(50)</text></g><g><rect x="20" y="150" width="230" height="156" rx="6" class="tb"/><path d="M20,156 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="30" y="170" class="tn">items</text><text x="30" y="197.0" class="cn pk">item_id</text><text x="240" y="197.0" text-anchor="end" class="ct">PK INT</text><text x="30" y="217.0" class="cn">barcode</text><text x="240" y="217.0" text-anchor="end" class="ct">UQ VARCHAR(30)</text><text x="30" y="237.0" class="cn">name</text><text x="240" y="237.0" text-anchor="end" class="ct">VARCHAR(100)</text><text x="30" y="257.0" class="cn">category_id</text><text x="240" y="257.0" text-anchor="end" class="ct">FK INT</text><text x="30" y="277.0" class="cn">status</text><text x="240" y="277.0" text-anchor="end" class="ct">VARCHAR(20)</text><text x="30" y="297.0" class="cn">created_at</text><text x="240" y="297.0" text-anchor="end" class="ct">TIMESTAMP</text></g><g><rect x="340" y="20" width="230" height="236" rx="6" class="tb"/><path d="M340,26 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="350" y="40" class="tn">loans</text><text x="350" y="67.0" class="cn pk">loan_id</text><text x="560" y="67.0" text-anchor="end" class="ct">PK INT</text><text x="350" y="87.0" class="cn">student_id</text><text x="560" y="87.0" text-anchor="end" class="ct">FK INT</text><text x="350" y="107.0" class="cn">item_id</text><text x="560" y="107.0" text-anchor="end" class="ct">FK INT</text><text x="350" y="127.0" class="cn">pickup_date</text><text x="560" y="127.0" text-anchor="end" class="ct">DATE</text><text x="350" y="147.0" class="cn">return_date</text><text x="560" y="147.0" text-anchor="end" class="ct">DATE</text><text x="350" y="167.0" class="cn">status</text><text x="560" y="167.0" text-anchor="end" class="ct">VARCHAR(30)</text><text x="350" y="187.0" class="cn">picked_up_at</text><text x="560" y="187.0" text-anchor="end" class="ct">DATETIME</text><text x="350" y="207.0" class="cn">picked_up_by</text><text x="560" y="207.0" text-anchor="end" class="ct">FK INT</text><text x="350" y="227.0" class="cn">returned_at</text><text x="560" y="227.0" text-anchor="end" class="ct">DATETIME</text><text x="350" y="247.0" class="cn">created_at</text><text x="560" y="247.0" text-anchor="end" class="ct">TIMESTAMP</text></g><g><rect x="340" y="330" width="230" height="116" rx="6" class="tb"/><path d="M340,336 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="350" y="350" class="tn">notifications</text><text x="350" y="377.0" class="cn pk">notification_id</text><text x="560" y="377.0" text-anchor="end" class="ct">PK INT</text><text x="350" y="397.0" class="cn">loan_id</text><text x="560" y="397.0" text-anchor="end" class="ct">FK INT</text><text x="350" y="417.0" class="cn">notify_type</text><text x="560" y="417.0" text-anchor="end" class="ct">VARCHAR(30)</text><text x="350" y="437.0" class="cn">sent_at</text><text x="560" y="437.0" text-anchor="end" class="ct">TIMESTAMP</text></g><g><rect x="660" y="20" width="230" height="156" rx="6" class="tb"/><path d="M660,26 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="670" y="40" class="tn">students</text><text x="670" y="67.0" class="cn pk">student_id</text><text x="880" y="67.0" text-anchor="end" class="ct">PK INT</text><text x="670" y="87.0" class="cn">national_id</text><text x="880" y="87.0" text-anchor="end" class="ct">UQ CHAR(9)</text><text x="670" y="107.0" class="cn">full_name</text><text x="880" y="107.0" text-anchor="end" class="ct">VARCHAR(100)</text><text x="670" y="127.0" class="cn">email</text><text x="880" y="127.0" text-anchor="end" class="ct">UQ VARCHAR(120)</text><text x="670" y="147.0" class="cn">is_blocked</text><text x="880" y="147.0" text-anchor="end" class="ct">BOOLEAN</text><text x="670" y="167.0" class="cn">created_at</text><text x="880" y="167.0" text-anchor="end" class="ct">TIMESTAMP</text></g><g><rect x="660" y="220" width="230" height="116" rx="6" class="tb"/><path d="M660,226 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="670" y="240" class="tn">staff</text><text x="670" y="267.0" class="cn pk">staff_id</text><text x="880" y="267.0" text-anchor="end" class="ct">PK INT</text><text x="670" y="287.0" class="cn">full_name</text><text x="880" y="287.0" text-anchor="end" class="ct">VARCHAR(100)</text><text x="670" y="307.0" class="cn">email</text><text x="880" y="307.0" text-anchor="end" class="ct">UQ VARCHAR(120)</text><text x="670" y="327.0" class="cn">staff_role</text><text x="880" y="327.0" text-anchor="end" class="ct">VARCHAR(30)</text></g><g><rect x="660" y="370" width="230" height="156" rx="6" class="tb"/><path d="M660,376 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="670" y="390" class="tn">returns</text><text x="670" y="417.0" class="cn pk">loan_id</text><text x="880" y="417.0" text-anchor="end" class="ct">PK FK INT</text><text x="670" y="437.0" class="cn">item_condition</text><text x="880" y="437.0" text-anchor="end" class="ct">VARCHAR(20)</text><text x="670" y="457.0" class="cn">description</text><text x="880" y="457.0" text-anchor="end" class="ct">VARCHAR(500)</text><text x="670" y="477.0" class="cn">photo_url</text><text x="880" y="477.0" text-anchor="end" class="ct">VARCHAR(300)</text><text x="670" y="497.0" class="cn">recorded_by</text><text x="880" y="497.0" text-anchor="end" class="ct">FK INT</text><text x="670" y="517.0" class="cn">recorded_at</text><text x="880" y="517.0" text-anchor="end" class="ct">DATETIME</text></g><g><rect x="20" y="380" width="230" height="156" rx="6" class="tb"/><path d="M20,386 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="30" y="400" class="tn">audit_log</text><text x="30" y="427.0" class="cn pk">log_id</text><text x="240" y="427.0" text-anchor="end" class="ct">PK BIGINT</text><text x="30" y="447.0" class="cn">table_name</text><text x="240" y="447.0" text-anchor="end" class="ct">VARCHAR(30)</text><text x="30" y="467.0" class="cn">record_id</text><text x="240" y="467.0" text-anchor="end" class="ct">INT</text><text x="30" y="487.0" class="cn">action</text><text x="240" y="487.0" text-anchor="end" class="ct">VARCHAR(10)</text><text x="30" y="507.0" class="cn">details</text><text x="240" y="507.0" text-anchor="end" class="ct">JSON</text><text x="30" y="527.0" class="cn">logged_at</text><text x="240" y="527.0" text-anchor="end" class="ct">TIMESTAMP</text></g><text x="20" y="555" class="note">audit_log: no foreign keys on purpose (history is kept)</text></svg></div>
+<figcaption><b>equipment_loans.</b> כל השאלה (<code>loans</code>) מקשרת סטודנט, פריט ואיש צוות שמסר. להשאלה יש לכל היותר החזרה אחת (<code>returns.loan_id</code> הוא גם PK וגם FK, קשר 1:1) והרבה התראות. <code>audit_log</code> בלי מפתחות זרים בכוונה, כדי שההיסטוריה תישמר גם אם רשומה נמחקת.</figcaption></figure>
+<figure><div class="scroll er-wrap"><svg viewBox="0 0 940 440" role="img" aria-label="webstore ER" dir="ltr" class="er"><defs><marker id="m-776562" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M250,213.0 H266 V63.0 H250" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="256" y="209.0" class="card">N</text><text x="256" y="59.0" class="card">1</text><path d="M250,193.0 H280 V323.0 H250" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="256" y="189.0" class="card">N</text><text x="256" y="319.0" class="card">1</text><path d="M340,103.0 H301.0 V323.0 H250" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="336" y="98.0" text-anchor="end" class="card">N</text><text x="254" y="318.0" text-anchor="start" class="card">1</text><path d="M340,383.0 H289.0 V323.0 H250" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="336" y="378.0" text-anchor="end" class="card">N</text><text x="254" y="318.0" text-anchor="start" class="card">1</text><path d="M570,83.0 H609.0 V63.0 H660" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="574" y="78.0" text-anchor="start" class="card">N</text><text x="656" y="58.0" text-anchor="end" class="card">1</text><path d="M570,363.0 H609.0 V343.0 H660" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="574" y="358.0" text-anchor="start" class="card">N</text><text x="656" y="338.0" text-anchor="end" class="card">1</text><path d="M890,83.0 H906 V193.0 H890" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="896" y="79.0" class="card">0..1</text><text x="896" y="189.0" class="card">1</text><path d="M890,363.0 H920 V193.0 H890" fill="none" stroke="var(--line)" stroke-width="1.6" marker-end="url(#m-776562)" style="color:var(--line)"/><text x="896" y="359.0" class="card">N</text><text x="896" y="189.0" class="card">1</text><g><rect x="20" y="20" width="230" height="76" rx="6" class="tb"/><path d="M20,26 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="30" y="40" class="tn">categories</text><text x="30" y="67.0" class="cn pk">id</text><text x="240" y="67.0" text-anchor="end" class="ct">PK BIGINT</text><text x="30" y="87.0" class="cn">name</text><text x="240" y="87.0" text-anchor="end" class="ct">UQ VARCHAR(255)</text></g><g><rect x="20" y="150" width="230" height="76" rx="6" class="tb"/><path d="M20,156 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="30" y="170" class="tn">product_categories</text><text x="30" y="197.0" class="cn pk">product_id</text><text x="240" y="197.0" text-anchor="end" class="ct">PK FK BIGINT</text><text x="30" y="217.0" class="cn pk">category_id</text><text x="240" y="217.0" text-anchor="end" class="ct">PK FK BIGINT</text></g><g><rect x="20" y="280" width="230" height="136" rx="6" class="tb"/><path d="M20,286 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="30" y="300" class="tn">products</text><text x="30" y="327.0" class="cn pk">id</text><text x="240" y="327.0" text-anchor="end" class="ct">PK BIGINT</text><text x="30" y="347.0" class="cn">name</text><text x="240" y="347.0" text-anchor="end" class="ct">VARCHAR(120)</text><text x="30" y="367.0" class="cn">description</text><text x="240" y="367.0" text-anchor="end" class="ct">VARCHAR(1000)</text><text x="30" y="387.0" class="cn">price</text><text x="240" y="387.0" text-anchor="end" class="ct">DECIMAL(10,2)</text><text x="30" y="407.0" class="cn">stock_quantity</text><text x="240" y="407.0" text-anchor="end" class="ct">INT</text></g><g><rect x="340" y="20" width="230" height="116" rx="6" class="tb"/><path d="M340,26 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="350" y="40" class="tn">cart_items</text><text x="350" y="67.0" class="cn pk">id</text><text x="560" y="67.0" text-anchor="end" class="ct">PK BIGINT</text><text x="350" y="87.0" class="cn">cart_id</text><text x="560" y="87.0" text-anchor="end" class="ct">FK BIGINT</text><text x="350" y="107.0" class="cn">product_id</text><text x="560" y="107.0" text-anchor="end" class="ct">FK BIGINT</text><text x="350" y="127.0" class="cn">quantity</text><text x="560" y="127.0" text-anchor="end" class="ct">INT</text></g><g><rect x="340" y="300" width="230" height="136" rx="6" class="tb"/><path d="M340,306 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="350" y="320" class="tn">order_items</text><text x="350" y="347.0" class="cn pk">id</text><text x="560" y="347.0" text-anchor="end" class="ct">PK BIGINT</text><text x="350" y="367.0" class="cn">order_id</text><text x="560" y="367.0" text-anchor="end" class="ct">FK BIGINT</text><text x="350" y="387.0" class="cn">product_id</text><text x="560" y="387.0" text-anchor="end" class="ct">FK BIGINT</text><text x="350" y="407.0" class="cn">quantity</text><text x="560" y="407.0" text-anchor="end" class="ct">INT</text><text x="350" y="427.0" class="cn">price_at_purchase</text><text x="560" y="427.0" text-anchor="end" class="ct">DECIMAL(10,2)</text></g><g><rect x="660" y="20" width="230" height="76" rx="6" class="tb"/><path d="M660,26 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="670" y="40" class="tn">shopping_carts</text><text x="670" y="67.0" class="cn pk">id</text><text x="880" y="67.0" text-anchor="end" class="ct">PK BIGINT</text><text x="670" y="87.0" class="cn">user_id</text><text x="880" y="87.0" text-anchor="end" class="ct">FK UQ BIGINT</text></g><g><rect x="660" y="150" width="230" height="96" rx="6" class="tb"/><path d="M660,156 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="670" y="170" class="tn">store_users</text><text x="670" y="197.0" class="cn pk">id</text><text x="880" y="197.0" text-anchor="end" class="ct">PK BIGINT</text><text x="670" y="217.0" class="cn">username</text><text x="880" y="217.0" text-anchor="end" class="ct">UQ VARCHAR(60)</text><text x="670" y="237.0" class="cn">email</text><text x="880" y="237.0" text-anchor="end" class="ct">UQ VARCHAR(150)</text></g><g><rect x="660" y="300" width="230" height="116" rx="6" class="tb"/><path d="M660,306 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 h-230 z" class="th"/><text x="670" y="320" class="tn">customer_orders</text><text x="670" y="347.0" class="cn pk">id</text><text x="880" y="347.0" text-anchor="end" class="ct">PK BIGINT</text><text x="670" y="367.0" class="cn">user_id</text><text x="880" y="367.0" text-anchor="end" class="ct">FK BIGINT</text><text x="670" y="387.0" class="cn">created_at</text><text x="880" y="387.0" text-anchor="end" class="ct">DATETIME(6)</text><text x="670" y="407.0" class="cn">status</text><text x="880" y="407.0" text-anchor="end" class="ct">ENUM</text></g></svg></div>
+<figcaption><b>webstore.</b> קשר רבים-לרבים בין מוצרים לקטגוריות דרך <code>product_categories</code>. לכל משתמש לכל היותר עגלה אחת (<code>user_id</code> ייחודי). <code>order_items.price_at_purchase</code> שומר את המחיר ביום הקנייה, כך ששינוי מחיר המוצר לא משנה הזמנות ישנות. הטבלאות נוצרות על ידי Hibernate מהישויות ב-<code>entity/</code>.</figcaption></figure>
+<div class="cols">
+<div><h3>חוקים שנאכפים ב-equipment_loans</h3><ul>
+<li><code>chk_max_7_days</code>, <code>chk_loan_dates</code>: השאלה עד 7 ימים, החזרה אחרי איסוף</li>
+<li><code>trg_check_new_loan</code>: סטודנט לא חסום ובלי איחור, פריט תקין, עד 3 פריטים פעילים, בלי חפיפה</li>
+<li><code>chk_pickup_info</code>: השאלה פעילה חייבת לכלול מי מסר ומתי</li>
+<li><code>chk_description_required</code>: מצב שאינו תקין מחייב תיאור</li>
+<li><code>trg_apply_return</code>: אחרי החזרה מעדכן השאלה, סטטוס פריט, קבלה ויומן</li>
+<li><code>trg_audit_no_update/delete</code>: היומן לקריאה ולהוספה בלבד</li></ul></div>
+<div><h3>ערכים מותרים (CHECK / ENUM)</h3><ul>
+<li><code>items.status</code>: ok, in_inspection, retired</li>
+<li><code>loans.status</code>: awaiting_pickup, on_loan, returned, cancelled_not_collected, cancelled</li>
+<li><code>returns.item_condition</code>: ok, minor_defect, damaged, missing_accessory</li>
+<li><code>notifications.notify_type</code>: reminder, overdue, cancelled, return_receipt</li>
+<li><code>staff.staff_role</code>: warehouse_manager, admin</li>
+<li><code>customer_orders.status</code>: PENDING, PAID, SHIPPED, CANCELLED</li></ul></div>
+</div></div></section>
+
+<section class="band alt" id="endpoints"><div class="wrap">
+<h2>נקודות קצה: 13 בהשאלת ציוד, 9 ב-WebStore</h2>
+<h3>השאלת ציוד, <code>http://localhost:8081</code></h3>
+<p>כל הנקודות ב-<code>LoansController.java</code>. הפרת כלל בבסיס הנתונים חוזרת כ-<code>400</code> עם <code>{"error": "..."}</code>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>שיטה</th><th>נתיב</th><th>מה עושה</th><th>דרישה</th></tr></thead><tbody><tr><td><span class="mt get">GET</span></td><td><code>/api/categories</code></td><td>קטגוריות ציוד</td><td>—</td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/students</code></td><td>רשימת סטודנטים (לבחירה במסך)</td><td>—</td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/staff</code></td><td>רשימת אנשי צוות</td><td>—</td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/items/available?from&amp;to&amp;category</code></td><td>פריטים פנויים בטווח תאריכים, קטגוריה אופציונלית. קורא ל-<code>CALL available_items</code></td><td>U1, S1.1</td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/items</code></td><td>קטלוג מלא עם סטטוס</td><td>U4</td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/items</code></td><td>הוספת פריט. גוף: barcode, name, categoryId</td><td>U4</td></tr><tr><td><span class="mt patch">PATCH</span></td><td><code>/api/items/{id}</code></td><td>שינוי סטטוס פריט: ok / in_inspection / retired</td><td>U4, S2.3</td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/loans</code></td><td>הזמנה. גוף: studentId, itemId, pickupDate, returnDate. הטריגר דוחה הפרת כלל ← 400</td><td>U1, S1.2, U5</td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/loans?studentId</code></td><td>כל ההשאלות, או של סטודנט אחד</td><td>U2</td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/loans/pickup</code></td><td>מסירה. גוף: barcode, nationalId, staffId. רק להזמנה שמתחילה היום</td><td>S2.1</td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/loans/{id}/return</code></td><td>החזרה. גוף: condition, description, staffId</td><td>S2.2, S2.3</td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/notifications/due</code></td><td>מי צריך תזכורת (מחר) או התראת איחור. מה-View <code>loans_to_notify</code></td><td>U3</td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/loans/cancel-uncollected</code></td><td>ביטול הזמנות שלא נאספו. רץ גם אוטומטית א׳–ה׳ ב-20:05</td><td>S1.3</td></tr></tbody></table></div>
+<h3>WebStore, <code>http://localhost:8080</code></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>שיטה</th><th>נתיב</th><th>מה עושה</th><th>תשובות</th><th>קוד</th></tr></thead><tbody><tr><td><span class="mt get">GET</span></td><td><code>/api/products</code></td><td>כל המוצרים (כולל הקטגוריות שלהם)</td><td>200</td><td><code>ProductController.getAllProducts</code></td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/products/{id}</code></td><td>מוצר לפי מזהה</td><td>200 / 404</td><td><code>getProductById</code></td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/products</code></td><td>יצירת מוצר. גוף: name, description, price, stockQuantity</td><td>201 / 400</td><td><code>createProduct</code></td></tr><tr><td><span class="mt put">PUT</span></td><td><code>/api/products/{id}</code></td><td>עדכון שם, תיאור, מחיר ומלאי (קטגוריות לא מתעדכנות)</td><td>200 / 400 / 404</td><td><code>updateProduct</code></td></tr><tr><td><span class="mt delete">DELETE</span></td><td><code>/api/products/{id}</code></td><td>מחיקת מוצר</td><td>204 / 404</td><td><code>deleteProduct</code></td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/products/{productId}/categories/{categoryId}</code></td><td>שיוך מוצר לקטגוריה</td><td>204 / 404</td><td><code>addCategory</code></td></tr><tr><td><span class="mt get">GET</span></td><td><code>/api/categories</code></td><td>כל הקטגוריות</td><td>200</td><td><code>CategoryController.getAllCategories</code></td></tr><tr><td><span class="mt post">POST</span></td><td><code>/api/categories</code></td><td>יצירת קטגוריה. גוף: name</td><td>201 / 400 / 409</td><td><code>createCategory</code></td></tr><tr><td><span class="mt get">GET</span></td><td><code>/actuator/health</code></td><td>בדיקת חיות (Spring Actuator, ברירת מחדל)</td><td>200</td><td>pom.xml</td></tr></tbody></table></div>
+<p class="warn">ל-<code>ShoppingCartService</code> ול-<code>CustomerOrderService</code> יש לוגיקה מלאה, אבל עדיין אין להם Controller, ולכן עגלות והזמנות לא נגישות דרך ה-API. בטבלאות יש נתוני דמה עבורם.</p>
+</div></section>
+
+<section class="band" id="perms"><div class="wrap">
+<h2>טבלת הרשאות: התפקידים מוגדרים, האכיפה עוד לא</h2>
+<p class="warn">אין כרגע התחברות באף אחת מהאפליקציות (אין Spring Security), ולכן כל נקודת קצה פתוחה לכל מי שניגש. הטבלאות כאן מתארות את ההרשאות <b>המתוכננות</b> לפי התפקידים במערכת (דרישה N3). מה שכבר נאכף היום: היומן <code>audit_log</code> אי אפשר לשנות או למחוק, בטריגר.</p>
+<h3>השאלת ציוד, לפי התפקידים בטבלת <code>staff</code> ובמסכים</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>פעולה</th><th>סטודנט</th><th>מנהל מחסן</th><th>מנהל מערכת (admin)</th></tr></thead><tbody><tr><td><code>GET /api/categories</code></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>GET /api/students</code></td><td>רק את עצמו</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>GET /api/staff</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>GET /api/items/available</code></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>GET /api/items</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST /api/items</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>PATCH /api/items/{id}</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST /api/loans</code></td><td>רק לעצמו</td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><code>GET /api/loans</code></td><td>רק שלו</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST /api/loans/pickup</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST /api/loans/{id}/return</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>GET /api/notifications/due</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST /api/loans/cancel-uncollected</code></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>קריאת <code>audit_log</code> (ב-DB)</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr><td>שינוי או מחיקה של <code>audit_log</code></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><b>אף אחד</b>, נאכף בטריגר</td></tr></tbody></table></div>
+<h3>WebStore (הצעה, אין עדיין תפקידים בקוד)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>פעולה</th><th>אורח</th><th>לקוח רשום</th><th>מנהל חנות</th></tr></thead><tbody><tr><td><code>GET /api/products, /api/products/{id}</code></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>GET /api/categories</code></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST / PUT / DELETE /api/products…</code></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST /api/products/{p}/categories/{c}</code></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr><td><code>POST /api/categories</code></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr><td>עגלה והזמנות (כשיהיו נקודות קצה)</td><td><span class="n">–</span></td><td>רק שלו</td><td><span class="y">✓</span></td></tr><tr><td><code>GET /actuator/health</code></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="scripts"><div class="wrap">
+<h2>סקריפטים: מבנה ונתוני דמה, נבדקו על MySQL 8.4</h2>
+<p>שלושת הקבצים רצו מההתחלה ועד הסוף על MySQL 8.4 נקי, וכל 14 הבדיקות החזירו את התוצאה הצפויה. תאריכי ההשאלות יחסיים להיום, כך שהנתונים עובדים בכל יום שמריצים. דרוש MySQL 8.0.16 ומעלה.</p>
+<div class="scs"><article class="sc"><h3 dir="ltr">webstore_schema_and_mock_data.sql</h3><p>WebStore: 8 טבלאות לפי ישויות ה-JPA, ו-12 מוצרים, 5 קטגוריות, 5 משתמשים, 4 עגלות ו-4 הזמנות. בטוח להרצה חוזרת: לא מוחק ולא דורס כלום.</p>
+<div class="cmd"><code dir="ltr">mysql -u root -p &lt; webstore_schema_and_mock_data.sql</code></div>
+<details><summary>הצגת הקובץ (164 שורות)</summary>
+<button class="copy" data-t="s0">העתקה</button><pre dir="ltr" id="s0">-- =====================================================================
+-- WebStore – מבנה בסיס הנתונים + נתוני דמה (MySQL 8)
+-- המבנה תואם בדיוק לישויות JPA בקוד (com.example.sapir.webstore.entity),
+-- כפי ש-Hibernate יוצר אותן עם spring.jpa.hibernate.ddl-auto=update.
+--
+-- הרצה:  mysql -u root -p &lt; webstore_schema_and_mock_data.sql
+--   או: לפתוח ב-MySQL Workbench ולהריץ את כל הקובץ (⚡).
+--
+-- הסקריפט בטוח להרצה חוזרת: הוא לא מוחק טבלאות ולא דורס נתונים קיימים
+-- (CREATE ... IF NOT EXISTS ו-INSERT IGNORE עם מזהים קבועים).
+-- אחרי ההרצה אפשר להפעיל את האפליקציה (פורט 8080) והיא תעבוד מול הנתונים האלה.
+-- =====================================================================
+
+CREATE DATABASE IF NOT EXISTS webstore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE webstore;
+
+-- ---------------------------------------------------------------------
+-- טבלאות
+-- ---------------------------------------------------------------------
+
+-- Category.java
+CREATE TABLE IF NOT EXISTS categories (
+    id    BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name  VARCHAR(255) NOT NULL,
+    CONSTRAINT uk_categories_name UNIQUE (name)
+);
+
+-- Product.java
+CREATE TABLE IF NOT EXISTS products (
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name            VARCHAR(120)   NOT NULL,
+    description     VARCHAR(1000)  NULL,
+    price           DECIMAL(10,2)  NOT NULL,
+    stock_quantity  INT            NOT NULL,
+    CONSTRAINT chk_products_price CHECK (price &gt;= 0),          -- @DecimalMin(&quot;0.00&quot;)
+    CONSTRAINT chk_products_stock CHECK (stock_quantity &gt;= 0)  -- @Min(0)
+);
+
+-- Product.categories  (@ManyToMany  →  טבלת קישור)
+CREATE TABLE IF NOT EXISTS product_categories (
+    product_id   BIGINT NOT NULL,
+    category_id  BIGINT NOT NULL,
+    PRIMARY KEY (product_id, category_id),
+    CONSTRAINT fk_pc_product  FOREIGN KEY (product_id)  REFERENCES products (id),
+    CONSTRAINT fk_pc_category FOREIGN KEY (category_id) REFERENCES categories (id)
+);
+
+-- StoreUser.java
+CREATE TABLE IF NOT EXISTS store_users (
+    id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username  VARCHAR(60)  NOT NULL,
+    email     VARCHAR(150) NOT NULL,
+    CONSTRAINT uk_store_users_username UNIQUE (username),
+    CONSTRAINT uk_store_users_email    UNIQUE (email)
+);
+
+-- ShoppingCart.java  (עגלה אחת לכל משתמש: user_id ייחודי → קשר 1:1)
+CREATE TABLE IF NOT EXISTS shopping_carts (
+    id       BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id  BIGINT NOT NULL,
+    CONSTRAINT uk_shopping_carts_user UNIQUE (user_id),
+    CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES store_users (id)
+);
+
+-- CartItem.java
+CREATE TABLE IF NOT EXISTS cart_items (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    cart_id     BIGINT NOT NULL,
+    product_id  BIGINT NOT NULL,
+    quantity    INT    NOT NULL,
+    CONSTRAINT chk_cart_items_qty CHECK (quantity &gt;= 1),       -- @Min(1)
+    CONSTRAINT fk_cart_items_cart    FOREIGN KEY (cart_id)    REFERENCES shopping_carts (id),
+    CONSTRAINT fk_cart_items_product FOREIGN KEY (product_id) REFERENCES products (id)
+);
+
+-- CustomerOrder.java  (status = OrderStatus.java, נשמר כטקסט)
+CREATE TABLE IF NOT EXISTS customer_orders (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id     BIGINT      NOT NULL,
+    created_at  DATETIME(6) NOT NULL,
+    status      ENUM(&#x27;PENDING&#x27;,&#x27;PAID&#x27;,&#x27;SHIPPED&#x27;,&#x27;CANCELLED&#x27;) NOT NULL DEFAULT &#x27;PENDING&#x27;,
+    CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES store_users (id)
+);
+
+-- OrderItem.java  (price_at_purchase = המחיר ביום הקנייה, לא משתנה אם מחיר המוצר משתנה)
+CREATE TABLE IF NOT EXISTS order_items (
+    id                 BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id           BIGINT        NOT NULL,
+    product_id         BIGINT        NOT NULL,
+    quantity           INT           NOT NULL,
+    price_at_purchase  DECIMAL(10,2) NOT NULL,
+    CONSTRAINT chk_order_items_qty   CHECK (quantity &gt;= 1),
+    CONSTRAINT chk_order_items_price CHECK (price_at_purchase &gt;= 0),
+    CONSTRAINT fk_order_items_order   FOREIGN KEY (order_id)   REFERENCES customer_orders (id),
+    CONSTRAINT fk_order_items_product FOREIGN KEY (product_id) REFERENCES products (id)
+);
+
+-- ---------------------------------------------------------------------
+-- נתוני דמה
+-- ---------------------------------------------------------------------
+
+INSERT IGNORE INTO categories (id, name) VALUES
+    (1, &#x27;רהיטים&#x27;),
+    (2, &#x27;מטבח&#x27;),
+    (3, &#x27;עיצוב הבית&#x27;),
+    (4, &#x27;גינה&#x27;),
+    (5, &#x27;מבצעים&#x27;);
+
+INSERT IGNORE INTO products (id, name, description, price, stock_quantity) VALUES
+    (1,  &#x27;שולחן אוכל מעץ אלון&#x27;,   &#x27;שולחן מלא מעץ אלון, 180x90 ס&quot;מ, ל-6 סועדים&#x27;,       2490.00, 4),
+    (2,  &#x27;כיסא עץ מרופד&#x27;,         &#x27;כיסא אוכל מעץ בוק עם ריפוד בד אפור&#x27;,              349.90, 24),
+    (3,  &#x27;מדף קיר צף&#x27;,            &#x27;מדף עץ אגוז 80 ס&quot;מ, כולל ברגים&#x27;,                  129.00, 40),
+    (4,  &#x27;קרש חיתוך מעץ זית&#x27;,     &#x27;קרש חיתוך בעבודת יד, 40x25 ס&quot;מ&#x27;,                   159.00, 15),
+    (5,  &#x27;סט כפות עץ לבישול&#x27;,     &#x27;5 כפות עץ במבוק&#x27;,                                  59.90,  60),
+    (6,  &#x27;קערת הגשה מעץ&#x27;,         &#x27;קערת סלט מעץ מנגו, קוטר 30 ס&quot;מ&#x27;,                   119.00, 0),
+    (7,  &#x27;מנורת שולחן עץ&#x27;,        &#x27;מנורת לילה עם בסיס עץ ואהיל פשתן&#x27;,                 229.00, 9),
+    (8,  &#x27;מסגרת תמונה עץ&#x27;,        &#x27;מסגרת 30x40 מעץ טבעי&#x27;,                             79.00,  33),
+    (9,  &#x27;ספסל גינה&#x27;,             &#x27;ספסל עץ טיק לחוץ, 150 ס&quot;מ&#x27;,                        1290.00, 3),
+    (10, &#x27;עציץ עץ מוגבה&#x27;,         &#x27;ארגז שתילה מוגבה מעץ אורן מטופל&#x27;,                  399.00, 7),
+    (11, &#x27;שידת לילה&#x27;,             &#x27;שידה עם מגירה אחת, עץ אלון&#x27;,                       690.00, 2),
+    (12, &#x27;מגש הגשה עם ידיות&#x27;,     &#x27;מגש עץ שיטה 45 ס&quot;מ&#x27;,                               99.00,  1);
+
+INSERT IGNORE INTO product_categories (product_id, category_id) VALUES
+    (1, 1), (2, 1), (3, 3), (4, 2), (5, 2), (5, 5), (6, 2),
+    (7, 3), (8, 3), (8, 5), (9, 4), (9, 1), (10, 4), (11, 1), (12, 2), (12, 5);
+
+INSERT IGNORE INTO store_users (id, username, email) VALUES
+    (1, &#x27;dana&#x27;,   &#x27;dana@example.com&#x27;),
+    (2, &#x27;yossi&#x27;,  &#x27;yossi@example.com&#x27;),
+    (3, &#x27;michal&#x27;, &#x27;michal@example.com&#x27;),
+    (4, &#x27;avi&#x27;,    &#x27;avi@example.com&#x27;),
+    (5, &#x27;noa&#x27;,    &#x27;noa@example.com&#x27;);
+
+-- עגלות: לכל משתמש לכל היותר עגלה אחת
+INSERT IGNORE INTO shopping_carts (id, user_id) VALUES
+    (1, 1), (2, 2), (3, 3), (4, 4);
+
+INSERT IGNORE INTO cart_items (id, cart_id, product_id, quantity) VALUES
+    (1, 1, 2, 4),    -- דנה: 4 כיסאות
+    (2, 1, 1, 1),    -- דנה: שולחן
+    (3, 2, 5, 2),    -- יוסי: 2 סטים של כפות
+    (4, 3, 12, 3);   -- מיכל: 3 מגשים, אבל במלאי יש רק 1 → הזמנה מהעגלה תיכשל (409)
+-- עגלה 4 (אבי) ריקה → הזמנה ממנה תיכשל (400)
+
+INSERT IGNORE INTO customer_orders (id, user_id, created_at, status) VALUES
+    (1, 2, NOW() - INTERVAL 20 DAY, &#x27;SHIPPED&#x27;),
+    (2, 3, NOW() - INTERVAL 6 DAY,  &#x27;PAID&#x27;),
+    (3, 5, NOW() - INTERVAL 1 DAY,  &#x27;PENDING&#x27;),
+    (4, 1, NOW() - INTERVAL 40 DAY, &#x27;CANCELLED&#x27;);
+
+INSERT IGNORE INTO order_items (id, order_id, product_id, quantity, price_at_purchase) VALUES
+    (1, 1, 3, 2, 119.00),   -- המחיר היום 129, ביום הקנייה היה 119
+    (2, 1, 8, 1, 79.00),
+    (3, 2, 9, 1, 1290.00),
+    (4, 3, 4, 1, 159.00),
+    (5, 3, 5, 3, 59.90),
+    (6, 4, 7, 1, 229.00);
+
+-- סיכום
+SELECT (SELECT COUNT(*) FROM products)        AS products,
+       (SELECT COUNT(*) FROM categories)      AS categories,
+       (SELECT COUNT(*) FROM store_users)     AS users,
+       (SELECT COUNT(*) FROM shopping_carts)  AS carts,
+       (SELECT COUNT(*) FROM customer_orders) AS orders;
+</pre></details></article><article class="sc"><h3 dir="ltr">equipment_loans_full.sql</h3><p>השאלת ציוד: המבנה, 7 הטריגרים, 2 הפרוצדורות ו-2 ה-Views מהפרויקט, ועוד 12 סטודנטים, 24 פריטים, 10 השאלות בכל המצבים. מתחיל ב-DROP DATABASE equipment_loans, כמו הקובץ המקורי.</p>
+<div class="cmd"><code dir="ltr">mysql -u root -p &lt; equipment_loans_full.sql</code></div>
+<details><summary>הצגת הקובץ (433 שורות)</summary>
+<button class="copy" data-t="s1">העתקה</button><pre dir="ltr" id="s1">-- =====================================================================
+-- equipment-loans – קובץ אחד למרצה: מבנה + חוקים + נתוני דמה
+-- נבנה מהקבצים שבפרויקט: database/equipment_loans_mysql.sql + database/add_data.sql
+-- ועוד חלק 3 (בסוף) עם השאלות, החזרות וסטטוסים לדוגמה כדי שכל מסך יראה נתונים.
+--
+-- ⚠ שימו לב: השורה הראשונה של חלק 1 היא DROP DATABASE IF EXISTS equipment_loans
+--   (כמו בקובץ המקורי). להריץ על מחשב בדיקה, לא על בסיס נתונים עם מידע אמיתי.
+-- דרישות: MySQL 8.0.16 ומעלה.  הרצה: mysql -u root -p &lt; equipment_loans_full.sql
+-- תאריכי ההשאלות יחסיים ל-CURRENT_DATE, כך שהנתונים &quot;חיים&quot; בכל יום שמריצים.
+-- =====================================================================
+
+-- ======================= חלק 1: מבנה, טריגרים, פרוצדורות =======================
+-- =====================================================================
+-- מערכת השאלת ציוד מחסן המכללה – בסיס נתונים
+-- MySQL 8.0.16 ומעלה (נדרש לתמיכה ב-CHECK)
+-- כל טבלה וכלל מסומנים במזהה הדרישה שהם מממשים (עקיבות / Traceability):
+--   U1–U5 דרישות משתמש · S1.1–S2.3 דרישות מערכת · N3 אילוץ אבטחה
+-- הרצה: mysql -u root -p &lt; equipment_loans_mysql.sql
+--   (או הדבקה והרצה של כל הקובץ ב-MySQL Workbench)
+-- =====================================================================
+
+DROP DATABASE IF EXISTS equipment_loans;
+CREATE DATABASE equipment_loans CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE equipment_loans;
+
+-- ---------------------------------------------------------------------
+-- טבלאות
+-- ---------------------------------------------------------------------
+
+-- קטגוריות ציוד (S1.1 – סינון לפי קטגוריה)
+CREATE TABLE categories (
+    category_id   INT AUTO_INCREMENT PRIMARY KEY,
+    name          VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- סטודנטים
+CREATE TABLE students (
+    student_id    INT AUTO_INCREMENT PRIMARY KEY,
+    national_id   CHAR(9)      NOT NULL UNIQUE,
+    full_name     VARCHAR(100) NOT NULL,
+    email         VARCHAR(120) NOT NULL UNIQUE,
+    is_blocked    BOOLEAN      NOT NULL DEFAULT FALSE,   -- U5 (גרסה 2): חסימה ידנית
+    created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- אנשי צוות (N3 – הרשאות לפי תפקיד)
+CREATE TABLE staff (
+    staff_id      INT AUTO_INCREMENT PRIMARY KEY,
+    full_name     VARCHAR(100) NOT NULL,
+    email         VARCHAR(120) NOT NULL UNIQUE,
+    staff_role    VARCHAR(30)  NOT NULL,
+    CONSTRAINT chk_staff_role CHECK (staff_role IN (&#x27;warehouse_manager&#x27;, &#x27;admin&#x27;))
+);
+
+-- פריטי ציוד (U4 – קטלוג)
+CREATE TABLE items (
+    item_id       INT AUTO_INCREMENT PRIMARY KEY,
+    barcode       VARCHAR(30)  NOT NULL UNIQUE,           -- S2.1 – סריקת ברקוד
+    name          VARCHAR(100) NOT NULL,
+    category_id   INT          NOT NULL,
+    status        VARCHAR(20)  NOT NULL DEFAULT &#x27;ok&#x27;,
+    created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_items_category FOREIGN KEY (category_id) REFERENCES categories (category_id),
+    CONSTRAINT chk_item_status   CHECK (status IN (&#x27;ok&#x27;, &#x27;in_inspection&#x27;, &#x27;retired&#x27;))  -- S2.3, U4
+);
+
+-- הזמנות והשאלות (U1, U2)
+CREATE TABLE loans (
+    loan_id       INT AUTO_INCREMENT PRIMARY KEY,
+    student_id    INT          NOT NULL,
+    item_id       INT          NOT NULL,
+    pickup_date   DATE         NOT NULL,
+    return_date   DATE         NOT NULL,
+    status        VARCHAR(30)  NOT NULL DEFAULT &#x27;awaiting_pickup&#x27;,
+    picked_up_at  DATETIME     NULL,
+    picked_up_by  INT          NULL,                      -- S2.1 שם המנהל
+    returned_at   DATETIME     NULL,
+    created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_loans_student FOREIGN KEY (student_id)   REFERENCES students (student_id),
+    CONSTRAINT fk_loans_item    FOREIGN KEY (item_id)      REFERENCES items (item_id),
+    CONSTRAINT fk_loans_staff   FOREIGN KEY (picked_up_by) REFERENCES staff (staff_id),
+    CONSTRAINT chk_loan_status  CHECK (status IN (&#x27;awaiting_pickup&#x27;,          -- S1.2 ממתינה לאיסוף
+                                                  &#x27;on_loan&#x27;,                  -- S2.1 מושאל
+                                                  &#x27;returned&#x27;,                 -- S2.3 הוחזר
+                                                  &#x27;cancelled_not_collected&#x27;,  -- S1.3 בוטלה – לא נאסף
+                                                  &#x27;cancelled&#x27;)),
+    -- S1.2: עד 7 ימי השאלה
+    CONSTRAINT chk_loan_dates   CHECK (return_date &gt;= pickup_date),
+    CONSTRAINT chk_max_7_days   CHECK (DATEDIFF(return_date, pickup_date) &lt;= 7),
+    -- S2.1: השאלה פעילה חייבת לכלול מי מסר ומתי
+    CONSTRAINT chk_pickup_info  CHECK (status NOT IN (&#x27;on_loan&#x27;, &#x27;returned&#x27;)
+                                       OR (picked_up_at IS NOT NULL AND picked_up_by IS NOT NULL)),
+    INDEX idx_loans_item_dates (item_id, pickup_date, return_date),
+    INDEX idx_loans_student    (student_id, status)
+);
+
+-- רישום החזרה – קשר 1:1 להשאלה (S2.2)
+-- loan_id הוא גם המפתח הראשי וגם המפתח הזר, ולכן לכל השאלה יש לכל היותר רישום החזרה אחד
+CREATE TABLE returns (
+    loan_id        INT          PRIMARY KEY,
+    item_condition VARCHAR(20)  NOT NULL,
+    description    VARCHAR(500) NULL,                     -- S2.2 עד 500 תווים
+    photo_url      VARCHAR(300) NULL,                     -- S2.2 תמונה אופציונלית
+    recorded_by    INT          NOT NULL,
+    recorded_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_returns_loan  FOREIGN KEY (loan_id)     REFERENCES loans (loan_id),
+    CONSTRAINT fk_returns_staff FOREIGN KEY (recorded_by) REFERENCES staff (staff_id),
+    CONSTRAINT chk_condition    CHECK (item_condition IN (&#x27;ok&#x27;, &#x27;minor_defect&#x27;, &#x27;damaged&#x27;, &#x27;missing_accessory&#x27;)),
+    -- S2.2: מצב שאינו &quot;תקין&quot; מחייב תיאור
+    CONSTRAINT chk_description_required CHECK (
+        item_condition = &#x27;ok&#x27; OR (description IS NOT NULL AND CHAR_LENGTH(TRIM(description)) &gt; 0))
+);
+
+-- התראות שנשלחו (U3, S1.3, S2.3)
+CREATE TABLE notifications (
+    notification_id INT AUTO_INCREMENT PRIMARY KEY,
+    loan_id       INT          NOT NULL,
+    notify_type   VARCHAR(30)  NOT NULL,
+    sent_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_notifications_loan FOREIGN KEY (loan_id) REFERENCES loans (loan_id),
+    CONSTRAINT chk_notify_type CHECK (notify_type IN (&#x27;reminder&#x27;,          -- U3 יום לפני
+                                                      &#x27;overdue&#x27;,           -- U3 כל יום איחור
+                                                      &#x27;cancelled&#x27;,         -- S1.3
+                                                      &#x27;return_receipt&#x27;))   -- S2.3
+);
+
+-- יומן פעולות שאי אפשר לשנות (N3) – בכוונה בלי מפתח זר, כדי לשמור היסטוריה
+CREATE TABLE audit_log (
+    log_id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+    table_name    VARCHAR(30)  NOT NULL,
+    record_id     INT          NOT NULL,
+    action        VARCHAR(10)  NOT NULL,
+    details       JSON         NULL,
+    logged_at     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_items_category ON items (category_id, status);
+
+-- ---------------------------------------------------------------------
+-- כללים עסקיים (טריגרים ופרוצדורות)
+-- ---------------------------------------------------------------------
+
+DELIMITER //
+
+-- בדיקות לפני יצירת הזמנה: S1.1, S1.2, U5
+CREATE TRIGGER trg_check_new_loan
+BEFORE INSERT ON loans
+FOR EACH ROW
+BEGIN
+    -- U5: סטודנט חסום או עם השאלה באיחור לא יכול להזמין
+    IF EXISTS (SELECT 1 FROM students WHERE student_id = NEW.student_id AND is_blocked) THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Student is blocked&#x27;;
+    END IF;
+    IF EXISTS (SELECT 1 FROM loans
+               WHERE student_id = NEW.student_id
+                 AND status = &#x27;on_loan&#x27;
+                 AND return_date &lt; CURRENT_DATE) THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Student has an overdue loan&#x27;;
+    END IF;
+
+    -- S1.1: אפשר להזמין רק פריט בסטטוס &quot;תקין&quot;
+    IF NOT EXISTS (SELECT 1 FROM items WHERE item_id = NEW.item_id AND status = &#x27;ok&#x27;) THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Item is not available (status is not ok)&#x27;;
+    END IF;
+
+    -- S1.2: עד 3 פריטים פעילים לסטודנט
+    IF (SELECT COUNT(*) FROM loans
+        WHERE student_id = NEW.student_id
+          AND status IN (&#x27;awaiting_pickup&#x27;, &#x27;on_loan&#x27;)) &gt;= 3 THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Student already holds 3 active items&#x27;;
+    END IF;
+
+    -- S1.1 / S1.2: אין חפיפה עם הזמנה או השאלה פעילה של אותו פריט
+    IF EXISTS (SELECT 1 FROM loans
+               WHERE item_id = NEW.item_id
+                 AND status IN (&#x27;awaiting_pickup&#x27;, &#x27;on_loan&#x27;)
+                 AND pickup_date &lt;= NEW.return_date
+                 AND return_date &gt;= NEW.pickup_date) THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Item is already booked for these dates&#x27;;
+    END IF;
+END//
+
+-- לפני רישום החזרה: אפשר להחזיר רק השאלה שנמצאת כרגע אצל סטודנט
+CREATE TRIGGER trg_check_return
+BEFORE INSERT ON returns
+FOR EACH ROW
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM loans WHERE loan_id = NEW.loan_id AND status = &#x27;on_loan&#x27;) THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Loan is not currently on loan&#x27;;
+    END IF;
+END//
+
+-- אחרי רישום החזרה: S2.3
+CREATE TRIGGER trg_apply_return
+AFTER INSERT ON returns
+FOR EACH ROW
+BEGIN
+    UPDATE loans
+       SET status = &#x27;returned&#x27;, returned_at = NEW.recorded_at
+     WHERE loan_id = NEW.loan_id;
+
+    -- תקין → פנוי מיד; כל מצב אחר → בבדיקה
+    UPDATE items
+       SET status = IF(NEW.item_condition = &#x27;ok&#x27;, &#x27;ok&#x27;, &#x27;in_inspection&#x27;)
+     WHERE item_id = (SELECT item_id FROM loans WHERE loan_id = NEW.loan_id);
+
+    -- אישור החזרה לסטודנט
+    INSERT INTO notifications (loan_id, notify_type) VALUES (NEW.loan_id, &#x27;return_receipt&#x27;);
+
+    -- יומן פעולות (N3)
+    INSERT INTO audit_log (table_name, record_id, action, details)
+    VALUES (&#x27;returns&#x27;, NEW.loan_id, &#x27;INSERT&#x27;,
+            JSON_OBJECT(&#x27;item_condition&#x27;, NEW.item_condition,
+                        &#x27;description&#x27;,    NEW.description,
+                        &#x27;recorded_by&#x27;,    NEW.recorded_by));
+END//
+
+-- יומן פעולות על השאלות (N3)
+CREATE TRIGGER trg_audit_loans_insert
+AFTER INSERT ON loans
+FOR EACH ROW
+BEGIN
+    INSERT INTO audit_log (table_name, record_id, action, details)
+    VALUES (&#x27;loans&#x27;, NEW.loan_id, &#x27;INSERT&#x27;,
+            JSON_OBJECT(&#x27;student_id&#x27;, NEW.student_id, &#x27;item_id&#x27;, NEW.item_id,
+                        &#x27;pickup_date&#x27;, NEW.pickup_date, &#x27;return_date&#x27;, NEW.return_date,
+                        &#x27;status&#x27;, NEW.status));
+END//
+
+CREATE TRIGGER trg_audit_loans_update
+AFTER UPDATE ON loans
+FOR EACH ROW
+BEGIN
+    INSERT INTO audit_log (table_name, record_id, action, details)
+    VALUES (&#x27;loans&#x27;, NEW.loan_id, &#x27;UPDATE&#x27;,
+            JSON_OBJECT(&#x27;old_status&#x27;, OLD.status, &#x27;new_status&#x27;, NEW.status,
+                        &#x27;picked_up_by&#x27;, NEW.picked_up_by));
+END//
+
+-- היומן לקריאה בלבד: אסור לעדכן או למחוק (N3)
+CREATE TRIGGER trg_audit_no_update
+BEFORE UPDATE ON audit_log
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;audit_log is append-only&#x27;;
+END//
+
+CREATE TRIGGER trg_audit_no_delete
+BEFORE DELETE ON audit_log
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;audit_log is append-only&#x27;;
+END//
+
+-- S1.1: אילו פריטים פנויים בטווח תאריכים (p_category = NULL לכל הקטגוריות)
+-- שימוש: CALL available_items(&#x27;2026-12-01&#x27;, &#x27;2026-12-03&#x27;, NULL);
+CREATE PROCEDURE available_items(IN p_from DATE, IN p_to DATE, IN p_category INT)
+BEGIN
+    SELECT i.item_id, i.barcode, i.name, c.name AS category
+    FROM items i
+    JOIN categories c ON c.category_id = i.category_id
+    WHERE i.status = &#x27;ok&#x27;
+      AND (p_category IS NULL OR i.category_id = p_category)
+      AND NOT EXISTS (
+          SELECT 1 FROM loans l
+          WHERE l.item_id = i.item_id
+            AND l.status IN (&#x27;awaiting_pickup&#x27;, &#x27;on_loan&#x27;)
+            AND l.pickup_date &lt;= p_to
+            AND l.return_date &gt;= p_from)
+    ORDER BY c.name, i.name;
+END//
+
+-- S1.3: ביטול הזמנות שלא נאספו (להריץ כל יום בסוף שעות הפעילות)
+-- שימוש: CALL cancel_uncollected();
+CREATE PROCEDURE cancel_uncollected()
+BEGIN
+    INSERT INTO notifications (loan_id, notify_type)
+    SELECT loan_id, &#x27;cancelled&#x27;
+    FROM loans
+    WHERE status = &#x27;awaiting_pickup&#x27; AND pickup_date &lt;= CURRENT_DATE;
+
+    UPDATE loans
+       SET status = &#x27;cancelled_not_collected&#x27;
+     WHERE status = &#x27;awaiting_pickup&#x27; AND pickup_date &lt;= CURRENT_DATE;
+
+    SELECT ROW_COUNT() AS cancelled_count;
+END//
+
+DELIMITER ;
+
+-- ---------------------------------------------------------------------
+-- תצוגות (Views)
+-- ---------------------------------------------------------------------
+
+-- U3: השאלות שצריך לשלוח עליהן תזכורת (מחר) או התראת איחור
+CREATE VIEW loans_to_notify AS
+SELECT l.loan_id, s.full_name, s.email, i.name AS item_name, l.return_date,
+       IF(l.return_date = CURRENT_DATE + INTERVAL 1 DAY, &#x27;reminder&#x27;, &#x27;overdue&#x27;) AS notify_type
+FROM loans l
+JOIN students s ON s.student_id = l.student_id
+JOIN items    i ON i.item_id    = l.item_id
+WHERE l.status = &#x27;on_loan&#x27;
+  AND (l.return_date = CURRENT_DATE + INTERVAL 1 DAY OR l.return_date &lt; CURRENT_DATE);
+
+-- U2: מי מחזיק מה עכשיו
+CREATE VIEW current_loans AS
+SELECT l.loan_id, s.full_name AS student, i.barcode, i.name AS item,
+       l.pickup_date, l.return_date,
+       (l.return_date &lt; CURRENT_DATE) AS is_overdue
+FROM loans l
+JOIN students s ON s.student_id = l.student_id
+JOIN items    i ON i.item_id    = l.item_id
+WHERE l.status = &#x27;on_loan&#x27;;
+
+-- ---------------------------------------------------------------------
+-- נתוני דוגמה
+-- ---------------------------------------------------------------------
+
+INSERT INTO categories (name) VALUES
+    (&#x27;מחשב נייד&#x27;), (&#x27;מצלמה&#x27;), (&#x27;חצובה&#x27;), (&#x27;אחר&#x27;);
+
+INSERT INTO staff (full_name, email, staff_role) VALUES
+    (&#x27;מנהל המחסן&#x27;, &#x27;warehouse@college.ac.il&#x27;, &#x27;warehouse_manager&#x27;);
+
+INSERT INTO students (national_id, full_name, email) VALUES
+    (&#x27;123456782&#x27;, &#x27;סטודנט א&#x27;, &#x27;student.a@college.ac.il&#x27;),
+    (&#x27;234567891&#x27;, &#x27;סטודנט ב&#x27;, &#x27;student.b@college.ac.il&#x27;);
+
+INSERT INTO items (barcode, name, category_id) VALUES
+    (&#x27;LAP-001&#x27;, &#x27;Dell Latitude 5440&#x27;, 1),
+    (&#x27;LAP-002&#x27;, &#x27;Dell Latitude 5440&#x27;, 1),
+    (&#x27;CAM-001&#x27;, &#x27;Canon EOS 250D&#x27;,     2),
+    (&#x27;TRI-001&#x27;, &#x27;Manfrotto Compact&#x27;,  3);
+
+-- ======================= חלק 2: נתוני דוגמה נוספים (add_data.sql) =======================
+USE equipment_loans;
+
+INSERT INTO students (national_id, full_name, email) VALUES
+(&#x27;200000017&#x27;, &#x27;נועה כהן&#x27;,      &#x27;noa.cohen@student.college.ac.il&#x27;),
+(&#x27;200000025&#x27;, &#x27;איתי לוי&#x27;,      &#x27;itay.levi@student.college.ac.il&#x27;),
+(&#x27;200000033&#x27;, &#x27;מאיה מזרחי&#x27;,    &#x27;maya.mizrahi@student.college.ac.il&#x27;),
+(&#x27;200000041&#x27;, &#x27;דניאל פרץ&#x27;,     &#x27;daniel.peretz@student.college.ac.il&#x27;),
+(&#x27;200000058&#x27;, &#x27;שירה ביטון&#x27;,    &#x27;shira.biton@student.college.ac.il&#x27;),
+(&#x27;200000066&#x27;, &#x27;עומר אברהם&#x27;,    &#x27;omer.avraham@student.college.ac.il&#x27;),
+(&#x27;200000074&#x27;, &#x27;יעל דהן&#x27;,       &#x27;yael.dahan@student.college.ac.il&#x27;),
+(&#x27;200000082&#x27;, &#x27;אורי אזולאי&#x27;,   &#x27;ori.azulay@student.college.ac.il&#x27;),
+(&#x27;200000090&#x27;, &#x27;תמר פרידמן&#x27;,    &#x27;tamar.friedman@student.college.ac.il&#x27;),
+(&#x27;200000108&#x27;, &#x27;רועי גבאי&#x27;,     &#x27;roi.gabay@student.college.ac.il&#x27;);
+
+INSERT INTO categories (name) VALUES
+(&#x27;מקרן&#x27;), (&#x27;ציוד שמע&#x27;), (&#x27;ציוד מדידה&#x27;), (&#x27;ערכת פיתוח&#x27;), (&#x27;טאבלט&#x27;);
+
+INSERT INTO items (barcode, name, category_id)
+SELECT v.barcode, v.name, c.category_id
+FROM (
+    SELECT &#x27;LAP-003&#x27; AS barcode, &#x27;Lenovo ThinkPad E14&#x27; AS name, &#x27;מחשב נייד&#x27; AS cat UNION ALL
+    SELECT &#x27;LAP-004&#x27;, &#x27;Lenovo ThinkPad E14&#x27;,            &#x27;מחשב נייד&#x27;  UNION ALL
+    SELECT &#x27;LAP-005&#x27;, &#x27;MacBook Air M2&#x27;,                 &#x27;מחשב נייד&#x27;  UNION ALL
+    SELECT &#x27;CAM-002&#x27;, &#x27;Sony ZV-E10&#x27;,                    &#x27;מצלמה&#x27;      UNION ALL
+    SELECT &#x27;CAM-003&#x27;, &#x27;GoPro HERO12&#x27;,                   &#x27;מצלמה&#x27;      UNION ALL
+    SELECT &#x27;TRI-002&#x27;, &#x27;Manfrotto Befree&#x27;,               &#x27;חצובה&#x27;      UNION ALL
+    SELECT &#x27;PRJ-001&#x27;, &#x27;Epson EB-W51&#x27;,                   &#x27;מקרן&#x27;       UNION ALL
+    SELECT &#x27;PRJ-002&#x27;, &#x27;BenQ MW560&#x27;,                     &#x27;מקרן&#x27;       UNION ALL
+    SELECT &#x27;AUD-001&#x27;, &#x27;מיקרופון אלחוטי Rode Wireless GO II&#x27;, &#x27;ציוד שמע&#x27; UNION ALL
+    SELECT &#x27;AUD-002&#x27;, &#x27;רמקול נייד JBL Charge 5&#x27;,        &#x27;ציוד שמע&#x27;   UNION ALL
+    SELECT &#x27;MES-001&#x27;, &#x27;מולטימטר Fluke 117&#x27;,             &#x27;ציוד מדידה&#x27; UNION ALL
+    SELECT &#x27;MES-002&#x27;, &#x27;אוסצילוסקופ Rigol DS1054Z&#x27;,      &#x27;ציוד מדידה&#x27; UNION ALL
+    SELECT &#x27;MES-003&#x27;, &#x27;ספק כוח מעבדתי Korad KA3005D&#x27;,   &#x27;ציוד מדידה&#x27; UNION ALL
+    SELECT &#x27;DEV-001&#x27;, &#x27;ערכת Arduino Uno Starter&#x27;,       &#x27;ערכת פיתוח&#x27; UNION ALL
+    SELECT &#x27;DEV-002&#x27;, &#x27;ערכת Arduino Uno Starter&#x27;,       &#x27;ערכת פיתוח&#x27; UNION ALL
+    SELECT &#x27;DEV-003&#x27;, &#x27;Raspberry Pi 5 Kit&#x27;,             &#x27;ערכת פיתוח&#x27; UNION ALL
+    SELECT &#x27;TAB-001&#x27;, &#x27;iPad 10th Gen&#x27;,                  &#x27;טאבלט&#x27;      UNION ALL
+    SELECT &#x27;TAB-002&#x27;, &#x27;Samsung Galaxy Tab S9 FE&#x27;,       &#x27;טאבלט&#x27;      UNION ALL
+    SELECT &#x27;OTH-001&#x27;, &#x27;כבל HDMI 5 מטר&#x27;,                 &#x27;אחר&#x27;        UNION ALL
+    SELECT &#x27;OTH-002&#x27;, &#x27;מפצל USB-C&#x27;,                     &#x27;אחר&#x27;
+) v
+JOIN categories c ON c.name = v.cat;
+
+SELECT (SELECT COUNT(*) FROM students) AS students,
+       (SELECT COUNT(*) FROM categories) AS categories,
+       (SELECT COUNT(*) FROM items) AS items;
+
+-- ======================= חלק 3: השאלות, החזרות ומצבים לדוגמה =======================
+USE equipment_loans;
+
+-- אנשי צוות נוספים (שני התפקידים שמוגדרים ב-chk_staff_role)
+INSERT INTO staff (full_name, email, staff_role) VALUES
+    (&#x27;יוסי מנהל מחסן&#x27;, &#x27;yossi.wh@college.ac.il&#x27;, &#x27;warehouse_manager&#x27;),
+    (&#x27;רונית מנהלת מערכת&#x27;, &#x27;ronit.admin@college.ac.il&#x27;, &#x27;admin&#x27;);
+
+SET @wh := (SELECT staff_id FROM staff WHERE email = &#x27;warehouse@college.ac.il&#x27;);
+
+-- הזמנות (כולן נכנסות כ-awaiting_pickup, והטריגר trg_check_new_loan בודק כל אחת)
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+SELECT s.student_id, i.item_id, CURRENT_DATE + INTERVAL v.p DAY, CURRENT_DATE + INTERVAL v.r DAY
+FROM (
+    SELECT &#x27;200000017&#x27; AS nid, &#x27;LAP-003&#x27; AS bc,  -5 AS p,  1 AS r UNION ALL  -- נועה: מושאל, מחזירה מחר → תזכורת
+    SELECT &#x27;200000025&#x27;,        &#x27;CAM-002&#x27;,        -7,      -2       UNION ALL  -- איתי: מושאל, באיחור → התראת איחור
+    SELECT &#x27;200000033&#x27;,        &#x27;CAM-003&#x27;,       -10,      -6       UNION ALL  -- מאיה: הוחזר תקין
+    SELECT &#x27;200000041&#x27;,        &#x27;PRJ-001&#x27;,        -9,      -4       UNION ALL  -- דניאל: הוחזר פגום → פריט בבדיקה
+    SELECT &#x27;200000058&#x27;,        &#x27;TAB-001&#x27;,         0,       3       UNION ALL  -- שירה: ממתינה לאיסוף היום (לבדיקת מסירה)
+    SELECT &#x27;200000066&#x27;,        &#x27;DEV-001&#x27;,         2,       5       UNION ALL  -- עומר: הזמנה עתידית
+    SELECT &#x27;200000074&#x27;,        &#x27;AUD-001&#x27;,        -1,       2       UNION ALL  -- יעל: לא נאספה אתמול → תבוטל ב-cancel_uncollected
+    SELECT &#x27;200000082&#x27;,        &#x27;MES-001&#x27;,         3,       6       UNION ALL  -- אורי: 3 הזמנות פעילות (המקסימום)
+    SELECT &#x27;200000082&#x27;,        &#x27;MES-002&#x27;,         3,       6       UNION ALL
+    SELECT &#x27;200000082&#x27;,        &#x27;DEV-003&#x27;,         3,       6
+) v
+JOIN students s ON s.national_id = v.nid
+JOIN items    i ON i.barcode     = v.bc;
+
+-- מסירה (S2.1): ארבע ההשאלות הראשונות נאספו בתאריך האיסוף
+UPDATE loans l JOIN items i USING (item_id)
+   SET l.status = &#x27;on_loan&#x27;, l.picked_up_at = TIMESTAMP(l.pickup_date, &#x27;09:30:00&#x27;), l.picked_up_by = @wh
+ WHERE i.barcode IN (&#x27;LAP-003&#x27;, &#x27;CAM-002&#x27;, &#x27;CAM-003&#x27;, &#x27;PRJ-001&#x27;);
+
+-- החזרות (S2.2 / S2.3): הטריגר trg_apply_return מעדכן השאלה, פריט, התראה ויומן
+-- (מזהה ההשאלה נשמר קודם במשתנה: אסור ש-INSERT ... SELECT יקרא מ-loans כשהטריגר מעדכן אותה)
+SET @loan_ok  := (SELECT l.loan_id FROM loans l JOIN items i USING (item_id) WHERE i.barcode = &#x27;CAM-003&#x27;);
+SET @loan_bad := (SELECT l.loan_id FROM loans l JOIN items i USING (item_id) WHERE i.barcode = &#x27;PRJ-001&#x27;);
+
+INSERT INTO returns (loan_id, item_condition, description, recorded_by, recorded_at) VALUES
+    (@loan_ok, &#x27;ok&#x27;, NULL, @wh, TIMESTAMP(CURRENT_DATE - INTERVAL 6 DAY, &#x27;12:00:00&#x27;));
+INSERT INTO returns (loan_id, item_condition, description, recorded_by, recorded_at) VALUES
+    (@loan_bad, &#x27;damaged&#x27;, &#x27;העדשה של המקרן סדוקה, כבל החשמל תקין&#x27;, @wh, TIMESTAMP(CURRENT_DATE - INTERVAL 4 DAY, &#x27;15:45:00&#x27;));
+
+-- U5: סטודנטית חסומה ידנית; U4: פריט שהוצא משימוש
+UPDATE students SET is_blocked = TRUE WHERE national_id = &#x27;200000090&#x27;;   -- תמר פרידמן
+UPDATE items    SET status = &#x27;retired&#x27; WHERE barcode = &#x27;OTH-002&#x27;;
+
+-- סיכום
+SELECT status, COUNT(*) AS loans FROM loans GROUP BY status ORDER BY status;
+SELECT status, COUNT(*) AS items FROM items GROUP BY status ORDER BY status;
+SELECT * FROM loans_to_notify;
+</pre></details></article><article class="sc"><h3 dir="ltr">equipment_loans_tests.sql</h3><p>14 בדיקות לכללים: 10 אמורות להיכשל עם הודעת השגיאה שכתובה לידן, 4 אמורות להצליח. להריץ אחרי הקובץ הקודם.</p>
+<div class="cmd"><code dir="ltr">mysql -u root -p --force equipment_loans &lt; equipment_loans_tests.sql</code></div>
+<details><summary>הצגת הקובץ (75 שורות)</summary>
+<button class="copy" data-t="s2">העתקה</button><pre dir="ltr" id="s2">-- =====================================================================
+-- equipment-loans – בדיקות לחוקים שבבסיס הנתונים
+-- להריץ אחרי equipment_loans_full.sql, עם --force כדי שהשגיאות הצפויות לא יעצרו את הריצה:
+--   mysql -u root -p --force equipment_loans &lt; equipment_loans_tests.sql
+-- כל בדיקה שמסומנת &quot;צפוי: שגיאה&quot; אמורה להיכשל עם ההודעה שכתובה לידה.
+-- =====================================================================
+USE equipment_loans;
+
+SET @noa   := (SELECT student_id FROM students WHERE national_id = &#x27;200000017&#x27;);
+SET @itay  := (SELECT student_id FROM students WHERE national_id = &#x27;200000025&#x27;);
+SET @ori   := (SELECT student_id FROM students WHERE national_id = &#x27;200000082&#x27;);
+SET @tamar := (SELECT student_id FROM students WHERE national_id = &#x27;200000090&#x27;);
+SET @roi   := (SELECT student_id FROM students WHERE national_id = &#x27;200000108&#x27;);
+SET @lap4  := (SELECT item_id FROM items WHERE barcode = &#x27;LAP-004&#x27;);
+SET @lap3  := (SELECT item_id FROM items WHERE barcode = &#x27;LAP-003&#x27;);
+SET @prj1  := (SELECT item_id FROM items WHERE barcode = &#x27;PRJ-001&#x27;);
+SET @wh    := (SELECT staff_id FROM staff WHERE staff_role = &#x27;warehouse_manager&#x27; ORDER BY staff_id LIMIT 1);
+
+-- T1 (S1.1) חיפוש פריטים פנויים בשבוע הבא, כל הקטגוריות. צפוי: רשימה בלי LAP-003, PRJ-001 (בבדיקה), OTH-002 (הוצא משימוש)
+CALL available_items(CURRENT_DATE + INTERVAL 1 DAY, CURRENT_DATE + INTERVAL 3 DAY, NULL);
+
+-- T2 (S1.2) השאלה של 8 ימים. צפוי: שגיאה  Check constraint &#x27;chk_max_7_days&#x27; is violated
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+VALUES (@roi, @lap4, CURRENT_DATE + INTERVAL 1 DAY, CURRENT_DATE + INTERVAL 9 DAY);
+
+-- T3 (S1.2) פריט רביעי לאורי. צפוי: שגיאה  Student already holds 3 active items
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+VALUES (@ori, @lap4, CURRENT_DATE + INTERVAL 1 DAY, CURRENT_DATE + INTERVAL 2 DAY);
+
+-- T4 (S1.1) חפיפה: LAP-003 אצל נועה עד מחר. צפוי: שגיאה  Item is already booked for these dates
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+VALUES (@roi, @lap3, CURRENT_DATE, CURRENT_DATE + INTERVAL 2 DAY);
+
+-- T5 (S1.1) פריט בבדיקה. צפוי: שגיאה  Item is not available (status is not ok)
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+VALUES (@roi, @prj1, CURRENT_DATE + INTERVAL 1 DAY, CURRENT_DATE + INTERVAL 2 DAY);
+
+-- T6 (U5) סטודנטית חסומה. צפוי: שגיאה  Student is blocked
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+VALUES (@tamar, @lap4, CURRENT_DATE + INTERVAL 1 DAY, CURRENT_DATE + INTERVAL 2 DAY);
+
+-- T7 (U5) סטודנט עם השאלה באיחור. צפוי: שגיאה  Student has an overdue loan
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+VALUES (@itay, @lap4, CURRENT_DATE + INTERVAL 1 DAY, CURRENT_DATE + INTERVAL 2 DAY);
+
+-- T8 (S1.2) הזמנה תקינה. צפוי: הצלחה, סטטוס awaiting_pickup
+INSERT INTO loans (student_id, item_id, pickup_date, return_date)
+VALUES (@roi, @lap4, CURRENT_DATE + INTERVAL 1 DAY, CURRENT_DATE + INTERVAL 3 DAY);
+SELECT loan_id, status FROM loans WHERE student_id = @roi;
+
+-- T9 (S2.2) החזרה במצב &quot;פגום&quot; בלי תיאור. צפוי: שגיאה  Check constraint &#x27;chk_description_required&#x27; is violated
+SET @noa_loan := (SELECT loan_id FROM loans WHERE student_id = @noa AND status = &#x27;on_loan&#x27;);
+INSERT INTO returns (loan_id, item_condition, description, recorded_by) VALUES (@noa_loan, &#x27;damaged&#x27;, NULL, @wh);
+
+-- T10 (S2.2/S2.3) החזרה תקינה. צפוי: הצלחה; ההשאלה returned, הפריט ok, נוצרה התראת return_receipt
+INSERT INTO returns (loan_id, item_condition, description, recorded_by) VALUES (@noa_loan, &#x27;ok&#x27;, NULL, @wh);
+SELECT l.status AS loan_status, i.status AS item_status,
+       (SELECT notify_type FROM notifications n WHERE n.loan_id = l.loan_id ORDER BY notification_id DESC LIMIT 1) AS last_notification
+FROM loans l JOIN items i USING (item_id) WHERE l.loan_id = @noa_loan;
+
+-- T11 החזרה כפולה לאותה השאלה. צפוי: שגיאה  Loan is not currently on loan
+INSERT INTO returns (loan_id, item_condition, description, recorded_by) VALUES (@noa_loan, &#x27;ok&#x27;, NULL, @wh);
+
+-- T12 (N3) ניסיון לשנות או למחוק את יומן הפעולות. צפוי: שתי שגיאות  audit_log is append-only
+UPDATE audit_log SET action = &#x27;HACK&#x27; WHERE log_id = 1;
+DELETE FROM audit_log WHERE log_id = 1;
+SELECT table_name, record_id, action, logged_at FROM audit_log ORDER BY log_id DESC LIMIT 5;
+
+-- T13 (U3) מי צריך תזכורת/התראת איחור היום
+SELECT * FROM loans_to_notify;
+
+-- T14 (S1.3) ביטול הזמנות שלא נאספו. צפוי: cancelled_count = 2 (יעל מאתמול, ושירה שהאיסוף שלה היום,
+-- כי הפרוצדורה נועדה לרוץ בסוף היום ב-20:05)
+CALL cancel_uncollected();
+SELECT s.full_name, l.status FROM loans l JOIN students s USING (student_id) WHERE l.status = &#x27;cancelled_not_collected&#x27;;
+</pre></details></article></div>
+<h3>מה יש בנתוני הדמה של השאלת ציוד</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>סטודנט</th><th>פריט</th><th>מצב</th><th>בשביל מה</th></tr></thead><tbody><tr><td>נועה כהן</td><td>LAP-003</td><td>מושאל, מחזירה מחר</td><td>תזכורת (U3)</td></tr><tr><td>איתי לוי</td><td>CAM-002</td><td>מושאל, באיחור</td><td>התראת איחור וחסימה (U3, U5)</td></tr><tr><td>מאיה מזרחי</td><td>CAM-003</td><td>הוחזר תקין</td><td>הפריט חזר להיות פנוי</td></tr><tr><td>דניאל פרץ</td><td>PRJ-001</td><td>הוחזר פגום</td><td>הפריט עבר לבדיקה (S2.3)</td></tr><tr><td>שירה ביטון</td><td>TAB-001</td><td>ממתינה לאיסוף היום</td><td>מסירה: ברקוד TAB-001, ת"ז 200000058</td></tr><tr><td>עומר אברהם</td><td>DEV-001</td><td>הזמנה עתידית</td><td>—</td></tr><tr><td>יעל דהן</td><td>AUD-001</td><td>לא נאספה אתמול</td><td>ביטול (S1.3)</td></tr><tr><td>אורי אזולאי</td><td>3 פריטים</td><td>3 הזמנות פעילות</td><td>מגבלת 3 פריטים (S1.2)</td></tr><tr><td>תמר פרידמן</td><td>—</td><td>חסומה</td><td>U5</td></tr><tr><td>—</td><td>OTH-002</td><td>הוצא משימוש</td><td>לא מופיע בחיפוש</td></tr></tbody></table></div>
+<h3>הבדיקות ב-equipment_loans_tests.sql</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>בדיקה</th><th>תוצאה צפויה</th></tr></thead><tbody><tr><td>T1</td><td>חיפוש פנוי</td><td>רשימה בלי פריטים מושאלים, בבדיקה או שהוצאו משימוש</td></tr><tr><td>T2</td><td>השאלה של 8 ימים</td><td>שגיאה chk_max_7_days</td></tr><tr><td>T3</td><td>פריט רביעי לסטודנט</td><td>Student already holds 3 active items</td></tr><tr><td>T4</td><td>חפיפת תאריכים</td><td>Item is already booked for these dates</td></tr><tr><td>T5</td><td>פריט בבדיקה</td><td>Item is not available</td></tr><tr><td>T6</td><td>סטודנטית חסומה</td><td>Student is blocked</td></tr><tr><td>T7</td><td>סטודנט עם איחור</td><td>Student has an overdue loan</td></tr><tr><td>T8</td><td>הזמנה תקינה</td><td>נוצרת, awaiting_pickup</td></tr><tr><td>T9</td><td>החזרה "פגום" בלי תיאור</td><td>שגיאה chk_description_required</td></tr><tr><td>T10</td><td>החזרה תקינה</td><td>returned, הפריט ok, קבלה נוצרה</td></tr><tr><td>T11</td><td>החזרה כפולה</td><td>Loan is not currently on loan</td></tr><tr><td>T12</td><td>עדכון/מחיקה ביומן</td><td>audit_log is append-only</td></tr><tr><td>T13</td><td>View התראות</td><td>איתי באיחור (ונועה, לפני T10)</td></tr><tr><td>T14</td><td>ביטול לא נאספו</td><td>cancelled_count = 2</td></tr></tbody></table></div>
+<h3>בדיקת ה-API עם curl (אחרי הפעלת האפליקציות)</h3>
+<div class="sc"><button class="copy" data-t="c1">העתקה</button><pre dir="ltr" id="c1">curl &quot;http://localhost:8081/api/items/available?from=2026-12-22&amp;to=2026-12-24&quot;
+curl -X POST http://localhost:8081/api/loans -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;studentId\&quot;:12,\&quot;itemId\&quot;:6,\&quot;pickupDate\&quot;:\&quot;2026-12-22\&quot;,\&quot;returnDate\&quot;:\&quot;2026-12-24\&quot;}&quot;
+curl -X POST http://localhost:8081/api/loans -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;studentId\&quot;:12,\&quot;itemId\&quot;:6,\&quot;pickupDate\&quot;:\&quot;2026-12-22\&quot;,\&quot;returnDate\&quot;:\&quot;2026-12-31\&quot;}&quot;
+curl -X POST http://localhost:8081/api/loans/pickup -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;barcode\&quot;:\&quot;TAB-001\&quot;,\&quot;nationalId\&quot;:\&quot;200000058\&quot;,\&quot;staffId\&quot;:1}&quot;
+curl http://localhost:8081/api/notifications/due</pre></div>
+<div class="sc"><button class="copy" data-t="c2">העתקה</button><pre dir="ltr" id="c2">curl http://localhost:8080/api/products
+curl http://localhost:8080/api/categories
+curl -X POST http://localhost:8080/api/categories -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;name\&quot;:\&quot;תאורה\&quot;}&quot;
+curl -X POST http://localhost:8080/api/products -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;name\&quot;:\&quot;כוננית\&quot;,\&quot;price\&quot;:450,\&quot;stockQuantity\&quot;:5}&quot;
+curl -X POST http://localhost:8080/api/products/13/categories/1
+curl -X DELETE http://localhost:8080/api/products/13</pre></div>
+<p><small>ב-Windows להריץ ב-cmd. הבקשה השלישית להשאלת ציוד (9 ימים) אמורה להחזיר 400. מזהה 12 הוא רועי גבאי ו-6 הוא LAP-004 בנתוני הדמה.</small></p>
+</div></section>
+
+<section class="band" id="trace"><div class="wrap">
+<h2>טבלת עקיבות: 9 מ-12 הדרישות ממומשות במלואן</h2>
+<p>מזהי הדרישות (U, S, N) לקוחים מההערות ב-<code>equipment_loans_mysql.sql</code>. ב-WebStore אין מסמך דרישות, ולכן נתתי מזהים W1–W6 לפי מה שהקוד עושה.</p>
+<h3>השאלת ציוד</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>מזהה</th><th>דרישה</th><th>DB (טבלה / אילוץ / טריגר)</th><th>נקודת קצה</th><th>קוד / מסך</th><th>בדיקה</th><th>מצב</th></tr></thead><tbody><tr><td>U1</td><td>סטודנט מחפש ציוד פנוי ומזמין</td><td><code>loans</code>, <code>items</code>, <code>available_items</code>, <code>trg_check_new_loan</code></td><td><code>GET /api/items/available</code><br><code>POST /api/loans</code></td><td>מסך סטודנט, <code>available()</code>, <code>book()</code></td><td>T1, T8</td><td><span class="st ok">ממומש</span></td></tr><tr><td>U2</td><td>מעקב: מי מחזיק מה, "ההשאלות שלי"</td><td><code>loans</code>, View <code>current_loans</code></td><td><code>GET /api/loans</code></td><td><code>loans()</code></td><td>—</td><td><span class="st ok">ממומש</span></td></tr><tr><td>U3</td><td>תזכורת יום לפני ההחזרה והתראה בכל יום איחור</td><td>View <code>loans_to_notify</code>, <code>notifications</code></td><td><code>GET /api/notifications/due</code></td><td><code>due()</code></td><td>T13</td><td><span class="st part">חלקי</span><br><small>רשימה במסך, אין שליחת מייל</small></td></tr><tr><td>U4</td><td>ניהול קטלוג ציוד</td><td><code>items</code>, <code>categories</code>, <code>chk_item_status</code></td><td><code>GET/POST /api/items</code><br><code>PATCH /api/items/{id}</code></td><td><code>items()</code>, <code>addItem()</code>, <code>setItemStatus()</code></td><td>—</td><td><span class="st ok">ממומש</span></td></tr><tr><td>U5</td><td>סטודנט חסום או עם איחור לא יכול להזמין</td><td><code>students.is_blocked</code>, <code>trg_check_new_loan</code></td><td><code>POST /api/loans</code> ← 400</td><td><code>rejected()</code></td><td>T6, T7</td><td><span class="st ok">ממומש</span><br><small>חסימה ידנית רק ב-DB</small></td></tr><tr><td>S1.1</td><td>חיפוש לפי תאריכים וקטגוריה, רק פריט תקין, בלי חפיפה</td><td><code>available_items</code>, <code>trg_check_new_loan</code>, <code>idx_loans_item_dates</code></td><td><code>GET /api/items/available</code></td><td><code>available()</code></td><td>T1, T4, T5</td><td><span class="st ok">ממומש</span></td></tr><tr><td>S1.2</td><td>עד 7 ימים, עד 3 פריטים פעילים, ההזמנה ממתינה לאיסוף</td><td><code>chk_max_7_days</code>, <code>chk_loan_dates</code>, <code>trg_check_new_loan</code></td><td><code>POST /api/loans</code></td><td><code>book()</code></td><td>T2, T3, T8</td><td><span class="st ok">ממומש</span></td></tr><tr><td>S1.3</td><td>ביטול הזמנה שלא נאספה והודעה לסטודנט</td><td><code>cancel_uncollected()</code>, <code>notifications (&#x27;cancelled&#x27;)</code></td><td><code>POST /api/loans/cancel-uncollected</code></td><td><code>@Scheduled</code> א׳–ה׳ 20:05</td><td>T14</td><td><span class="st ok">ממומש</span></td></tr><tr><td>S2.1</td><td>מסירה לפי ברקוד ות"ז, נרשם מי מסר ומתי</td><td><code>loans.picked_up_by/at</code>, <code>chk_pickup_info</code></td><td><code>POST /api/loans/pickup</code></td><td><code>pickup()</code></td><td>בדיקה במסך</td><td><span class="st ok">ממומש</span></td></tr><tr><td>S2.2</td><td>רישום החזרה: מצב, תיאור עד 500 תווים, חובה אם לא תקין, תמונה</td><td><code>returns</code>, <code>chk_condition</code>, <code>chk_description_required</code>, <code>trg_check_return</code></td><td><code>POST /api/loans/{id}/return</code></td><td><code>giveBack()</code></td><td>T9, T11</td><td><span class="st part">חלקי</span><br><small><code>photo_url</code> בלי העלאה במסך</small></td></tr><tr><td>S2.3</td><td>אחרי החזרה: סטטוס פריט מתעדכן וקבלה לסטודנט</td><td><code>trg_apply_return</code></td><td><code>POST /api/loans/{id}/return</code></td><td><code>giveBack()</code></td><td>T10</td><td><span class="st ok">ממומש</span></td></tr><tr><td>N3</td><td>הרשאות לפי תפקיד ויומן פעולות שאי אפשר לשנות</td><td><code>staff.staff_role</code>, <code>audit_log</code>, <code>trg_audit_*</code></td><td>—</td><td>—</td><td>T12</td><td><span class="st part">חלקי</span><br><small>היומן נאכף, אין התחברות</small></td></tr></tbody></table></div>
+<h3>WebStore</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>מזהה</th><th>דרישה</th><th>טבלאות</th><th>נקודת קצה</th><th>קוד</th><th>מצב</th></tr></thead><tbody><tr><td>W1</td><td>ניהול מוצרים (יצירה, קריאה, עדכון, מחיקה)</td><td><code>products</code></td><td><code>/api/products</code> (5 פעולות)</td><td><code>ProductController</code>, <code>ProductService</code></td><td><span class="st ok">ממומש</span></td></tr><tr><td>W2</td><td>קטגוריות ושיוך מוצר לקטגוריה</td><td><code>categories</code>, <code>product_categories</code></td><td><code>GET/POST /api/categories</code><br><code>POST /api/products/{p}/categories/{c}</code></td><td><code>CategoryController</code>, <code>addCategoryToProduct()</code></td><td><span class="st part">חלקי</span><br><small>אין הסרת שיוך</small></td></tr><tr><td>W3</td><td>עגלת קניות, אחת לכל משתמש</td><td><code>shopping_carts</code>, <code>cart_items</code></td><td>אין עדיין</td><td><code>ShoppingCartService</code></td><td><span class="st part">חלקי</span><br><small>שירות בלי API</small></td></tr><tr><td>W4</td><td>הזמנה מהעגלה: בדיקת מלאי, הורדת מלאי, שמירת מחיר הקנייה</td><td><code>customer_orders</code>, <code>order_items</code>, <code>products.stock_quantity</code></td><td>אין עדיין</td><td><code>createOrderFromCart()</code></td><td><span class="st part">חלקי</span><br><small>שירות בלי API</small></td></tr><tr><td>W5</td><td>מעקב סטטוס הזמנה</td><td><code>customer_orders.status</code></td><td>אין עדיין</td><td><code>changeOrderStatus()</code>, <code>OrderStatus</code></td><td><span class="st part">חלקי</span></td></tr><tr><td>W6</td><td>משתמשי החנות</td><td><code>store_users</code></td><td>אין</td><td><code>StoreUserRepository</code> בלבד</td><td><span class="st no">לא ממומש</span></td></tr></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="run"><div class="wrap">
+<h2>הרצה</h2>
+<ol>
+<li>להריץ את קובצי ה-SQL שלמעלה ב-MySQL Workbench או בשורת הפקודה.</li>
+<li>בכל אחת משתי התיקיות ליצור קובץ <code>.env</code> עם השורה <code dir="ltr">DB_PASSWORD=...</code> (הסיסמה של משתמש root ב-MySQL). הקובץ לא נכנס ל-git.</li>
+<li>WebStore: בתיקייה הראשית <code dir="ltr">mvnw.cmd spring-boot:run</code> ולפתוח <code dir="ltr">http://localhost:8080</code>.</li>
+<li>השאלת ציוד: בתיקייה <code>equipment-loans</code> <code dir="ltr">mvnw.cmd spring-boot:run</code> ולפתוח <code dir="ltr">http://localhost:8081</code>. בראש המסך בוחרים "סטודנט" או "מנהל מחסן".</li>
+</ol>
+<p><small>דרוש Java 21. ב-WebStore ההגדרה <code>ddl-auto=update</code> גורמת ל-Hibernate להוסיף עמודות חסרות לבד, כך שגם בלי הסקריפט הטבלאות ייווצרו, אבל ריקות.</small></p>
+</div></section>
+<script>{
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{
+ const t=document.getElementById(b.dataset.t).textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='הועתק'}catch(_){b.textContent='לא הצליח, לסמן ולהעתיק'}
+ setTimeout(()=>b.textContent='העתקה',2000)});
+}</script>
+</body></html>
